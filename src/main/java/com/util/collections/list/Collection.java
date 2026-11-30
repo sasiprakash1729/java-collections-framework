@@ -34,4 +34,5 @@ package com.util.collections.list;
  * @param <T> the type of elements maintained by this collection
  */
 public interface Collection<T> extends Iterable<T> {
+    boolean contains(T next);
 }

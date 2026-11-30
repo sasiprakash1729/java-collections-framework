@@ -1,7 +1,6 @@
 package com.util.collections.list;
 
 import java.util.Iterator;
-import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
@@ -101,11 +100,6 @@ public class LinkedList<T> extends AbstractList<T> {
         super(true);
     }
 
-    public LinkedList(List<T> list) {
-        super(true);
-        addAll(list);
-    }
-
     public LinkedList(boolean isNullable) {
         super(isNullable);
     }
@@ -182,47 +176,7 @@ public class LinkedList<T> extends AbstractList<T> {
      * @param val the value to remove
      * @return {@code true} if an element was removed, {@code false} otherwise
      */
-    @Override
-    // TODO: Need to refactor this API.
-    public boolean remove(Object val) {
-        checkNullAllowed(val);
 
-        if (head == null) {
-            return false;
-        }
-
-        // Case 1: remove head
-        if (Objects.equals(head.data, val)) {
-            head = unlink(head);
-            count--;
-
-            // list became empty
-            if (head == null) {
-                tail = null;
-            }
-            return true;
-        }
-
-        Node<T> prev = head;
-        Node<T> current = head.next;
-
-        while (current != null) {
-            if (Objects.equals(current.data, val)) {
-                prev.next = unlink(current);
-                count--;
-
-                // Case 2: removed tail
-                if (current == tail) { // To check current node is tail
-                    tail = prev;
-                }
-                return true;
-            }
-            prev = current;
-            current = current.next;
-        }
-
-        return false;
-    }
 
     /**
      * Removes all elements from this list.
@@ -314,6 +268,11 @@ public class LinkedList<T> extends AbstractList<T> {
     public T get(int index) {
         checkIndexOrElseThrow(index);
         return getNodeAt(index).data;
+    }
+
+    @Override
+    public boolean remove(Object val) {
+        return false;
     }
     // ===========================================================================================//
 
@@ -615,7 +574,10 @@ public class LinkedList<T> extends AbstractList<T> {
     private class LinkedListIterator implements Iterator<T> {
 
         /** The next node to be returned by the iterator */
-        Node<T> currentNode = head;
+        private Node<T> currentNode = head;
+        private Node<T> lastReturned = null;
+        private Node<T> previous = null;
+        private Node<T> previousOfLastReturned = null;
 
         @Override
         public boolean hasNext() {
@@ -624,12 +586,59 @@ public class LinkedList<T> extends AbstractList<T> {
 
         @Override
         public T next() {
-            if (!hasNext()) {
+            if (!hasNext())
                 throw new NoSuchElementException();
-            }
+
+            previousOfLastReturned = previous;
+            lastReturned = currentNode;
+
             T data = currentNode.data;
+
+            previous = currentNode;
             currentNode = currentNode.next;
+
             return data;
         }
+
+        @Override
+        public void remove() {
+
+            if (lastReturned == null)
+                throw new IllegalStateException();
+
+            // removing head
+            if (previousOfLastReturned == null) {
+                head = unlink(lastReturned);
+                if (head == null)
+                    tail = null;
+            }
+            else {
+                previousOfLastReturned.next = unlink(lastReturned);
+
+                // update tail if needed
+                if (previousOfLastReturned.next == null)
+                    tail = previousOfLastReturned;
+            }
+
+            count--;
+
+            // iterator state correction
+            previous = previousOfLastReturned;
+            lastReturned = null;
+        }
+    }
+
+    public boolean retainAll(Collection<T> c) {
+        Objects.requireNonNull(c);
+        boolean modified = false;
+
+        Iterator<T> it = iterator();
+        while (it.hasNext()) {
+            if (!c.contains(it.next())) {
+                it.remove();
+                modified = true;
+            }
+        }
+        return modified;
     }
 }

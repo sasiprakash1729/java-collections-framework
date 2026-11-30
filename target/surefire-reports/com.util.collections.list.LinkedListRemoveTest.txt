@@ -1,0 +1,61 @@
+-------------------------------------------------------------------------------
+Test set: com.util.collections.list.LinkedListRemoveTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 3, Errors: 5, Skipped: 0, Time elapsed: 0.049 s <<< FAILURE! -- in com.util.collections.list.LinkedListRemoveTest
+com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveNull_whenNullsAllowed -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:35)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:195)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveNull_whenNullsAllowed(LinkedListRemoveTest.java:109)
+
+com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveMiddleElement -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:35)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:195)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveMiddleElement(LinkedListRemoveTest.java:41)
+
+com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveOnlyFirstOccurrence -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.NullPointerException: Cannot read field "next" because "previous" is null
+	at com.util.collections.list.LinkedList.remove(LinkedList.java:185)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveOnlyFirstOccurrence(LinkedListRemoveTest.java:92)
+
+com.util.collections.list.LinkedListRemoveTest.remove_shouldHandleSingleElementList -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.NullPointerException: Cannot read field "next" because "previous" is null
+	at com.util.collections.list.LinkedList.remove(LinkedList.java:185)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldHandleSingleElementList(LinkedListRemoveTest.java:66)
+
+com.util.collections.list.LinkedListRemoveTest.remove_shouldReturnFalse_whenElementNotPresent -- Time elapsed: 0.003 s <<< ERROR!
+java.util.NoSuchElementException
+	at com.util.collections.list.LinkedList.getNodeBefore(LinkedList.java:202)
+	at com.util.collections.list.LinkedList.remove(LinkedList.java:184)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldReturnFalse_whenElementNotPresent(LinkedListRemoveTest.java:79)
+
+com.util.collections.list.LinkedListRemoveTest.remove_shouldReturnFalse_whenListIsEmpty -- Time elapsed: 0.003 s <<< ERROR!
+java.util.NoSuchElementException
+	at com.util.collections.list.LinkedList.getNodeBefore(LinkedList.java:202)
+	at com.util.collections.list.LinkedList.remove(LinkedList.java:184)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldReturnFalse_whenListIsEmpty(LinkedListRemoveTest.java:13)
+
+com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveHeadElement -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.NullPointerException: Cannot read field "next" because "previous" is null
+	at com.util.collections.list.LinkedList.remove(LinkedList.java:185)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveHeadElement(LinkedListRemoveTest.java:25)
+
+com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveTailElement_andUpdateTail -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:35)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:195)
+	at com.util.collections.list.LinkedListRemoveTest.remove_shouldRemoveTailElement_andUpdateTail(LinkedListRemoveTest.java:56)
+
